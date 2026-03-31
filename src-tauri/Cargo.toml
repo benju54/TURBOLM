@@ -1,0 +1,36 @@
+[package]
+name = "turbolm"
+version = "0.1.0"
+description = "A TurboQuant-optimized LLM runner."
+authors = ["TurboLM Team"]
+license = ""
+repository = ""
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "turbolm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.6", features = [] }
+
+[dependencies]
+tauri = { version = "2.10.3", features = [] }
+sysinfo = "0.30"
+nvml-wrapper = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+log = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+which = "6.0"
+urlencoding = "2.1"
+zip = "2"
+
+# Plugins - Ensure these match v2
+tauri-plugin-shell = "2.0"
+tauri-plugin-log = "2.0"
+tauri-plugin-fs = "2.0"   # Added for model storage
+tauri-plugin-http = "2.0" # Added for Hugging Face API calls
